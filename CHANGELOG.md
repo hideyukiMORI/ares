@@ -1,5 +1,12 @@
 # Changes
 
+To copy a revision into an existing project, follow [the migration page](docs/migration.md). It lists the changed template files of each revision and how to handle them.
+
+## 0.1.4 preview · documentation revision 4 (2026-12-27)
+
+- Collect the migration procedure for existing projects in docs/migration.md: which files to replace, which to merge by hand, what to keep and how to verify.
+- No template file changed. The checker, generator, tests and package script are unchanged. The handoff archive uses the suffix `-docs.4`.
+
 ## 0.1.4 preview · documentation revision 3 (2026-12-27)
 
 - Add S04 for features that call the operating system or a native library. Ask first whether the call can stay outside the application. Otherwise choose a helper program or a reviewed crate by condition. A helper moves unsafe code outside the baseline, so it passes the S03 review. Record the decision in ADR 0006.
