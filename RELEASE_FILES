@@ -17,6 +17,8 @@ docs/adr/0003-explicit-tokio-runtime.md
 docs/adr/0004-baseline-scope.md
 docs/adr/0005-operation-id-before-http.md
 docs/adr/0006-native-calls.md
+docs/adr/0007-deferred-input-limits.md
+docs/adr/0008-coverage-denominator.md
 docs/discussion/README.md
 docs/migration.md
 docs/release.md
