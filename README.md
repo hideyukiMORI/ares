@@ -4,7 +4,7 @@
 
 ARES turns repeatable engineering decisions into explicit rules, a small Cargo workspace and executable checks. Its first question is whether the same approved input yields the same files. Its second is whether those files satisfy an independently written contract.
 
-**0.1.4 preview · documentation revision 5 · [MIT](LICENSE) · [日本語の引き継ぎと議論](docs/discussion/README.md)**
+**0.1.4 preview · documentation revision 6 · [MIT](LICENSE) · [日本語の引き継ぎと議論](docs/discussion/README.md)**
 
 ## Start a project
 
@@ -30,7 +30,7 @@ The active stable compiler version is an input. Each project records it once in 
 
 The generator refuses existing paths, prepares a temporary sibling directory and moves it into place after the baseline passes and Git initialization succeeds. Normal failures remove staging files. Git starts on main with no commits or remote. Cargo generates the initial lockfile offline.
 
-Read [the start guide](template/ares/START.md), fill in [the project profile](template/ares/PROJECT.md), and replace the smoke test in `backend/crates/app/src/lib.rs` with the first accepted domain example. The current policy templates are in Japanese.
+Read [the start guide](template/ares/START.md), fill in [the project profile](template/ares/PROJECT.md), and replace the smoke test in `backend/crates/app/src/lib.rs` with the first accepted domain example. Write each decision record to `docs/adr/<four-digit number>/DECISION.md` in the project, copying the form `ares/DECISION.md`. Leave the forms under `ares/` unchanged. The current policy templates are in Japanese.
 
 ## Update an existing project
 

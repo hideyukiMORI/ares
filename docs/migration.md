@@ -16,6 +16,9 @@ Paths on the left are in the project. The source is the extracted archive.
 | backend/rust-toolchain.toml | template/backend/rust-toolchain.toml | Merge by hand |
 | backend/Cargo.toml, backend/crates/ | template/backend/ | Merge by hand |
 | README.md, .gitignore, backend/Cargo.lock | written by new.py or Cargo | Leave to the project |
+| docs/adr/ and other records the project adds | written by the project | Leave to the project |
+
+ares/TASK.md and ares/DECISION.md are forms. A project copies a form to write a record and leaves the form itself unchanged, so both stay replaceable. Decision records live in `docs/adr/<four-digit number>/DECISION.md`, starting at `docs/adr/0001/DECISION.md`.
 
 **Replace when unchanged** means: replace the project file with the new template file only if the project file is byte-identical to the template file of the revision the project currently uses. If it differs, the project has changed it. Merge by hand and keep the local change.
 
@@ -77,6 +80,7 @@ Template files that differ from the preceding revision. A file not listed is unc
 
 | Revision | Changed template file | Handling | Note |
 |---|---|---|---|
+| 0.1.4 preview · docs.6 | ares/START.md | Replace when unchanged | Step 5 names the location of decision records |
 | 0.1.4 preview · docs.5 | none | — | Upstream documents only |
 | 0.1.4 preview · docs.4 | none | — | Upstream documents only |
 | 0.1.4 preview · docs.3 | ares/RULES.md | Replace when unchanged | Adds S04 |
