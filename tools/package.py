@@ -26,7 +26,7 @@ def package():
     if dist.is_symlink():
         raise ValueError("linked dist")
     dist.mkdir(exist_ok=True)
-    archive = dist / "ares-0.1.4-preview.zip"
+    archive = dist / "ares-0.1.5-preview.zip"
     checksum = archive.with_suffix(".zip.sha256")
     if archive.is_symlink() or checksum.is_symlink():
         raise ValueError("linked output")

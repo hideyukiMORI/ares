@@ -76,10 +76,13 @@ One file is replaced. ares/PROJECT.md is not touched, so the profile and the rec
 
 ## Changes by revision
 
-Template files that differ from the preceding revision. A file not listed is unchanged. The archives before documentation revision 1 predate this table. For those, compare the two extractions as in step 2 and read CHANGELOG.md.
+Up to 0.1.4 a revision was named `0.1.4-preview-docs.N`. From 0.1.5 each archive has its own version number. Template files that differ from the preceding revision. A file not listed is unchanged. The archives before documentation revision 1 predate this table. For those, compare the two extractions as in step 2 and read CHANGELOG.md.
 
 | Revision | Changed template file | Handling | Note |
 |---|---|---|---|
+| 0.1.5 preview | tools/ares.py | Replace when unchanged | Checker change (G02). Only the printed version differs. tools/cfg_guard.py is unchanged |
+| | ares/START.md, ares/RULES.md | Replace when unchanged | Heading says 0.1.5 |
+| | ares/PROJECT.md | Merge by hand | No change to make. Keep the version in the initial-placement line. It records where the project started |
 | 0.1.4 preview · docs.6 | ares/START.md | Replace when unchanged | Step 5 names the location of decision records |
 | | ares/RULES.md | Replace when unchanged | Adds a paragraph to S01 and two paragraphs to Q01 |
 | 0.1.4 preview · docs.5 | none | — | Upstream documents only |

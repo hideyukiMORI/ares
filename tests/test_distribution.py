@@ -35,6 +35,22 @@ class Distribution(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn(b"unsafe release path", result.stderr)
 
+    def test_single_version(self):
+        def find(name, pattern):
+            found = re.findall(pattern, (ROOT / name).read_text(encoding="utf-8"), re.M)
+            self.assertEqual(len(found), 1, (name, pattern))
+            return found[0]
+        versions = {
+            "checker": find("template/tools/ares.py", r"PASS ARES baseline (\d+\.\d+\.\d+) \|"),
+            "start": find("template/ares/START.md", r"^# ARES (\d+\.\d+\.\d+) "),
+            "rules": find("template/ares/RULES.md", r"^# ARES (\d+\.\d+\.\d+) "),
+            "project": find("template/ares/PROJECT.md", r"^- ARES (\d+\.\d+\.\d+) "),
+            "archive": find("tools/package.py", r"ares-(\d+\.\d+\.\d+)-preview\.zip"),
+            "readme": find("README.md", r"^\*\*(\d+\.\d+\.\d+) preview "),
+            "changes": re.findall(r"^## (\d+\.\d+\.\d+) preview", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)[0],
+        }
+        self.assertEqual(len(set(versions.values())), 1, versions)
+
     def test_local_links(self):
         names = set((ROOT / "RELEASE_FILES").read_text().splitlines())
         for name in names:
