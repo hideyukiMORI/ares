@@ -4,7 +4,7 @@
 
 ARES turns repeatable engineering decisions into explicit rules, a small Cargo workspace and executable checks. Its first question is whether the same approved input yields the same files. Its second is whether those files satisfy an independently written contract.
 
-**0.1.4 preview · documentation revision 2 · [MIT](LICENSE) · [日本語の引き継ぎと議論](docs/discussion/README.md)**
+**0.1.4 preview · documentation revision 3 · [MIT](LICENSE) · [日本語の引き継ぎと議論](docs/discussion/README.md)**
 
 ## Start a project
 
@@ -52,6 +52,7 @@ From this repository's root, run `python3 -m unittest discover -s tests -v`. The
 - [Design principles](PHILOSOPHY.md) and [decision record](docs/adr/0001-generation-boundary.md)
 - [Optional Tokio runtime pattern](docs/adr/0003-explicit-tokio-runtime.md)
 - [Operation IDs before HTTP](docs/adr/0005-operation-id-before-http.md)
+- [Where a native call lives](docs/adr/0006-native-calls.md)
 - [Research, limitations and reproduction](docs/research/README.md)
 - [Discussion agenda](docs/discussion/README.md) and [contribution guide](CONTRIBUTING.md)
 - [Release checklist](docs/release.md) and [changes](CHANGELOG.md)
