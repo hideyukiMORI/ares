@@ -3,6 +3,7 @@
 ## 0.1.4 preview · documentation revision 2 (2026-12-27)
 
 - State when the origin of the initial placement is recorded. The first commit holds the template unchanged. Its SHA is written to the new field in `ares/PROJECT.md` in the next change. Existing projects can add the field by hand.
+- Add to D01 how a service names its operations before HTTP exists, with an example and the handover to operationId. Record the decision in ADR 0005.
 - The checker, generator and package script are unchanged. The handoff archive uses the suffix `-docs.2`.
 
 ## 0.1.4 preview · documentation revision 1 (2026-12-26)
