@@ -1,6 +1,11 @@
 # Changes
 
-## 0.1.4 preview — unreleased
+## 0.1.4 preview · documentation revision 1 (2026-12-26)
+
+- Record the approved baseline scope in the generated rules and ADR 0004. Require a deliberate violation and a passing control when introducing a rule.
+- The checker, generator, tests and package script are unchanged. The handoff archive uses the suffix `-docs.1`. The package script still writes `ares-0.1.4-preview.zip`. Rebuild in a fresh directory to preserve earlier artifacts.
+
+## 0.1.4 preview — initial candidate
 
 - Compare the full all-features Cargo metadata graph with registered members. Reject non-member local packages, non-registry external sources and unscanned member target entry points. Fetch locked dependencies before offline verification.
 - Reserve the Rust identifier include and reject path attributes, including inside cfg_attr. Keep include_str!, include_bytes! and ordinary path bindings available.
