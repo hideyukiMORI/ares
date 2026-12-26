@@ -4,7 +4,7 @@
 
 ARES turns repeatable engineering decisions into explicit rules, a small Cargo workspace and executable checks. Its first question is whether the same approved input yields the same files. Its second is whether those files satisfy an independently written contract.
 
-**0.1.4 preview · [MIT](LICENSE) · [日本語の引き継ぎと議論](docs/discussion/README.md)**
+**0.1.4 preview · documentation revision 1 · [MIT](LICENSE) · [日本語の引き継ぎと議論](docs/discussion/README.md)**
 
 ## Start a project
 
@@ -33,6 +33,8 @@ The generator refuses existing paths, prepares a temporary sibling directory and
 Read [the start guide](template/ares/START.md), fill in [the project profile](template/ares/PROJECT.md), and replace the smoke test in `backend/crates/app/src/lib.rs` with the first accepted domain example. The current policy templates are in Japanese.
 
 ## What the checks establish
+
+[ADR 0004](docs/adr/0004-baseline-scope.md) explains which shortcuts the baseline prioritizes and when dependency review and independent review are needed. The checker still reports baseline 0.1.4.
 
 | Layer | Evidence in this preview |
 |---|---|
