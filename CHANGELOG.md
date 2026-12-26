@@ -2,6 +2,11 @@
 
 To copy a revision into an existing project, follow [the migration page](docs/migration.md). It lists the changed template files of each revision and how to handle them.
 
+## 0.1.4 preview · documentation revision 5 (2026-12-27)
+
+- Add to the migration page what to compare against and what to record when the default branch and a work branch hold different revisions.
+- No template file changed. The checker, generator, tests and package script are unchanged.
+
 ## 0.1.4 preview · documentation revision 4 (2026-12-27)
 
 - Collect the migration procedure for existing projects in docs/migration.md: which files to replace, which to merge by hand, what to keep and how to verify.
