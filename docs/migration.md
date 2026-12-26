@@ -81,6 +81,7 @@ Template files that differ from the preceding revision. A file not listed is unc
 | Revision | Changed template file | Handling | Note |
 |---|---|---|---|
 | 0.1.4 preview · docs.6 | ares/START.md | Replace when unchanged | Step 5 names the location of decision records |
+| | ares/RULES.md | Replace when unchanged | Adds two paragraphs to Q01 |
 | 0.1.4 preview · docs.5 | none | — | Upstream documents only |
 | 0.1.4 preview · docs.4 | none | — | Upstream documents only |
 | 0.1.4 preview · docs.3 | ares/RULES.md | Replace when unchanged | Adds S04 |
