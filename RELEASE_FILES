@@ -18,6 +18,7 @@ docs/adr/0004-baseline-scope.md
 docs/adr/0005-operation-id-before-http.md
 docs/adr/0006-native-calls.md
 docs/discussion/README.md
+docs/migration.md
 docs/release.md
 docs/research/README.md
 new.py
