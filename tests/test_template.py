@@ -38,6 +38,9 @@ class Template(unittest.TestCase):
         files = snapshot(self.app)
         self.assertEqual(files, snapshot(other / "demo"))
         self.assertIn(b"# demo ", files["ares/PROJECT.md"][0])
+        label = "初回配置の起点".encode()
+        self.assertIn("- ".encode() + label + b": ", files["ares/PROJECT.md"][0])
+        self.assertIn("「".encode() + label + "」".encode(), files["ares/START.md"][0])
         self.assertEqual(files["ares/LICENSE"][0], (BASE / "LICENSE").read_bytes())
         self.assertFalse(any(b"@PROJECT@" in content for content, _ in files.values()))
 

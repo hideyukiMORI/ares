@@ -1,5 +1,10 @@
 # Changes
 
+## 0.1.4 preview · documentation revision 2 (2026-12-27)
+
+- State when the origin of the initial placement is recorded. The first commit holds the template unchanged. Its SHA is written to the new field in `ares/PROJECT.md` in the next change. Existing projects can add the field by hand.
+- The checker, generator and package script are unchanged. The handoff archive uses the suffix `-docs.2`.
+
 ## 0.1.4 preview · documentation revision 1 (2026-12-26)
 
 - Record the approved baseline scope in the generated rules and ADR 0004. Require a deliberate violation and a passing control when introducing a rule.
