@@ -5,6 +5,7 @@ To copy a revision into an existing project, follow [the migration page](docs/mi
 ## 0.1.4 preview · documentation revision 6 (2026-12-27)
 
 - Name the location of decision records in a generated project: `docs/adr/<four-digit number>/DECISION.md`. The files ares/TASK.md and ares/DECISION.md are forms and stay unchanged. A project that filled in ares/DECISION.md moves that text to docs/adr/ and restores the form.
+- Rewrite the README entry for first-time readers: what ARES is, what the checks establish and what they do not, and a five-minute trial with a passing and a rejected example. State the reporting path in SECURITY.md and the language and decision process in CONTRIBUTING.md.
 - The checker, generator, tests and package script are unchanged.
 
 ## 0.1.4 preview · documentation revision 5 (2026-12-27)

@@ -1,5 +1,7 @@
 # Contributing
 
+Issues and pull requests are welcome in English or Japanese. ARES is a preview with one maintainer. A change to the rules is the maintainer's decision, so open an issue before writing one.
+
 Start with a minimal public reproducer or a [rule proposal](.github/ISSUE_TEMPLATE/rule.md). Remove deployment details and private data. Report security issues through [the security process](SECURITY.md).
 
 1. Agree on an issue, expected output and rejection case. Branch from current main as `type/number-summary`.
