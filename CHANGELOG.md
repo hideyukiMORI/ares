@@ -2,6 +2,13 @@
 
 To copy a revision into an existing project, follow [the migration page](docs/migration.md). It lists the changed template files of each revision and how to handle them.
 
+## 0.1.5 preview (2026-12-27)
+
+- Use one version number for the rules, the template, the checker and the archive. The checker prints `baseline 0.1.5`, the template headings say 0.1.5 and the package script writes `ares-0.1.5-preview.zip`.
+- The checker accepts and rejects exactly what 0.1.4 did. Only the printed number changed. 0.1.5 contains the six documentation revisions of 0.1.4 listed below.
+- From here on, the third digit rises when wording or guides change, and the second when the checker accepts or rejects something it did not before. The name "documentation revision" is retired.
+- To migrate, replace tools/ares.py together with tools/cfg_guard.py in a separate pull request, as [the migration page](docs/migration.md) describes for a checker change. Keep the version in the initial-placement line of ares/PROJECT.md. It records the version the project started from.
+
 ## 0.1.4 preview · documentation revision 6 (2026-12-27)
 
 - Name the location of decision records in a generated project: `docs/adr/<four-digit number>/DECISION.md`. The files ares/TASK.md and ares/DECISION.md are forms and stay unchanged. A project that filled in ares/DECISION.md moves that text to docs/adr/ and restores the form.

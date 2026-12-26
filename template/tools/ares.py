@@ -218,7 +218,7 @@ def check():
         print("release" if profile else "debug", count, "passed")
     if any("lib" in t["kind"] for p in meta["packages"] for t in p["targets"]):
         run("cargo", "test", "--workspace", "--doc", "--frozen")
-    print("PASS ARES baseline 0.1.4 | B01-B04 only")
+    print("PASS ARES baseline 0.1.5 | B01-B04 only")
 
 
 if __name__ == "__main__":

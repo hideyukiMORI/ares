@@ -2,7 +2,7 @@
 
 **Rules, a project template and a checker for Rust code written with an LLM.**
 
-**0.1.4 preview · documentation revision 6 · [MIT](LICENSE) · Linux x86_64 · policy templates in Japanese**
+**0.1.5 preview · [MIT](LICENSE) · Linux x86_64 · policy templates in Japanese**
 
 ## What it is
 
@@ -49,7 +49,7 @@ cd demo
 python3 tools/ares.py
 ```
 
-The last line reads `PASS ARES baseline 0.1.4 | B01-B04 only`.
+The last line reads `PASS ARES baseline 0.1.5 | B01-B04 only`.
 
 Now take a shortcut. Append this function to `backend/crates/app/src/lib.rs` and run the checker again.
 
@@ -81,7 +81,7 @@ Then read [the start guide](template/ares/START.md), fill in [the project profil
 
 This is a preview. Expect the rules to change.
 
-- **Version.** The checker reports baseline 0.1.4. The documentation revisions since then added rules and guides and left the checker as it was. [CHANGELOG.md](CHANGELOG.md) lists each one.
+- **Version.** One number covers the rules, the template, the checker and the archive. The third digit rises when wording or guides change. The second digit rises when the checker accepts or rejects something it did not before. [CHANGELOG.md](CHANGELOG.md) lists each version.
 - **Platform.** Linux x86_64 only.
 - **Language.** The rules and agent instructions in the template are written in Japanese. This page, the decision records and the migration page are in English.
 - **Use so far.** One private project has adopted ARES. It moved from documentation revision 1 to 4 with [the migration page](docs/migration.md) alone and merged its first three pure-decision changes with the baseline passing. That is one project and a small amount of code. The rule groups beyond the baseline have little field evidence yet.
