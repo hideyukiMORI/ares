@@ -6,6 +6,7 @@ To copy a revision into an existing project, follow [the migration page](docs/mi
 
 - Name the location of decision records in a generated project: `docs/adr/<four-digit number>/DECISION.md`. The files ares/TASK.md and ares/DECISION.md are forms and stay unchanged. A project that filled in ares/DECISION.md moves that text to docs/adr/ and restores the form.
 - Add to S01 how a pure decision may leave an input limit undecided, where to record it, and that the change connecting external input decides and tests it. Record the decision in ADR 0007.
+- Define in Q01 what line coverage counts: product code only, documentation tests not measured, the core as recorded paths, and three separately reported values. Record the decision in ADR 0008.
 - The checker, generator, tests and package script are unchanged.
 
 ## 0.1.4 preview · documentation revision 5 (2026-12-27)
