@@ -1,6 +1,6 @@
 # 0007 · Defer an input limit until the input becomes external
 
-Proposed on 2026-12-27 for 0.1.4 preview, documentation revision 6. Issue #13. Affects S01. Awaiting the maintainer's confirmation.
+Accepted on 2026-12-27 for 0.1.4 preview, documentation revision 6. Issue #13. Affects S01.
 
 ## Evidence
 
