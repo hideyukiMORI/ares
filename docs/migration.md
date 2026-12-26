@@ -37,9 +37,23 @@ Paths on the left are in the project. The source is the extracted archive.
 4. For each changed file marked replace when unchanged, compare the project file with the old template file, for example `cmp ares/RULES.md old/ares/template/ares/RULES.md`. If identical, copy the new template file over it. If not, merge by hand.
 5. For each changed file marked merge by hand, apply the template difference and keep the values listed above.
 6. Verify. Every replaced file is byte-identical to the new template file (`cmp`). Every value listed above is still present in the merged files. `python3 tools/ares.py` passes.
-7. Record in the pull request: the archive name and SHA-256, the files replaced, the files merged by hand and what was kept, the files left unchanged because nothing differed, and the baseline result before and after.
+7. Record in the pull request: the archive name and SHA-256, the files replaced, the files merged by hand and what was kept, the files left unchanged because nothing differed, and the baseline result before and after. Name the revision the comparison started from. If another branch holds a different revision, record that too, as in the example below.
 
 When tools/ares.py or tools/cfg_guard.py changes, the migration is a policy change (G02). Use a separate pull request, and compare the old and new results with the previous trusted checker.
+
+## When branches hold different revisions
+
+The revision to compare against belongs to the branch the migration starts from, normally the default branch. A work branch may already hold a newer revision that was never merged. In that case use the default branch's revision as `old/ares`. The comparison in step 2 then covers every revision in between, and the work branch is rebased or recreated afterwards. Record both revisions so a reviewer can see what the pull request carries and what it supersedes:
+
+```text
+Base revision (default branch): 0.1.4-preview-docs.1
+Revision on the work branch <name>, not merged: 0.1.4-preview-docs.2
+Target revision: 0.1.4-preview-docs.4, SHA-256 <digest of the archive>
+This pull request carries docs.1 to docs.4. The work branch's copy of docs.2 is superseded.
+Replaced: ares/RULES.md, ares/START.md
+Merged by hand: ares/PROJECT.md (added the line 初回配置の起点; kept the project name and profile)
+Baseline: PASS before, PASS after
+```
 
 ## Worked example: documentation revision 2 to 3
 
@@ -63,6 +77,7 @@ Template files that differ from the preceding revision. A file not listed is unc
 
 | Revision | Changed template file | Handling | Note |
 |---|---|---|---|
+| 0.1.4 preview · docs.5 | none | — | Upstream documents only |
 | 0.1.4 preview · docs.4 | none | — | Upstream documents only |
 | 0.1.4 preview · docs.3 | ares/RULES.md | Replace when unchanged | Adds S04 |
 | 0.1.4 preview · docs.2 | ares/START.md | Replace when unchanged | Step 3 states when the origin is recorded |
