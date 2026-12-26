@@ -1,5 +1,10 @@
 # Changes
 
+## 0.1.4 preview · documentation revision 3 (2026-12-27)
+
+- Add S04 for features that call the operating system or a native library. Ask first whether the call can stay outside the application. Otherwise choose a helper program or a reviewed crate by condition. A helper moves unsafe code outside the baseline, so it passes the S03 review. Record the decision in ADR 0006.
+- The checker, generator, tests and package script are unchanged. The handoff archive uses the suffix `-docs.3`. Existing projects can copy the section by hand.
+
 ## 0.1.4 preview · documentation revision 2 (2026-12-27)
 
 - State when the origin of the initial placement is recorded. The first commit holds the template unchanged. Its SHA is written to the new field in `ares/PROJECT.md` in the next change. Existing projects can add the field by hand.
