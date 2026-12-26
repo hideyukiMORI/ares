@@ -15,6 +15,7 @@ docs/adr/0001-generation-boundary.md
 docs/adr/0002-portability-and-lint-scope.md
 docs/adr/0003-explicit-tokio-runtime.md
 docs/adr/0004-baseline-scope.md
+docs/adr/0005-operation-id-before-http.md
 docs/discussion/README.md
 docs/release.md
 docs/research/README.md
