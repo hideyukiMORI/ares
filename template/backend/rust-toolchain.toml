@@ -1,0 +1,4 @@
+[toolchain]
+channel = "@RUST@"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

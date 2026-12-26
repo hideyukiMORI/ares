@@ -1,0 +1,56 @@
+# ARES · AYANE Rust Engineering Standards
+
+**An experimental Rust project generator and engineering standard for LLM-assisted development.**
+
+ARES turns repeatable engineering decisions into explicit rules, a small Cargo workspace and executable checks. Its first question is whether the same approved input yields the same files. Its second is whether those files satisfy an independently written contract.
+
+**0.1.4 preview · [MIT](LICENSE) · [日本語の引き継ぎと議論](docs/discussion/README.md)**
+
+## Start a project
+
+Run outside the checkout on Linux x86_64 (including WSL). Install Git, Python 3.10+ and stable Rust 1.98+ with Cargo, rustfmt and Clippy. Python 3.11+ needs no extra packages. For Python 3.10 only, prepare an environment first:
+
+```sh
+python3 -m venv .ares-venv
+. .ares-venv/bin/activate
+python3 -m pip install tomli==2.2.1
+```
+
+From the directory containing the `ares` checkout:
+
+```sh
+python3 ares/new.py demo --profile library
+cd demo
+python3 tools/ares.py
+```
+
+Choose `library` (default), `cli` or `service` for the review scope. All three start with the same minimal library crate. The profile changes the acceptance criteria, not the application implementation.
+
+The active stable compiler version is an input. Each project records it once in `backend/rust-toolchain.toml`. Use the same compiler to reproduce a project. In backend/, rustup can install this exact toolchain when connected. The checker can reuse a matching local stable installation offline. Explicit toolchain overrides must match. Initial support targets Linux x86_64 only.
+
+The generator refuses existing paths, prepares a temporary sibling directory and moves it into place after the baseline passes and Git initialization succeeds. Normal failures remove staging files. Git starts on main with no commits or remote. Cargo generates the initial lockfile offline.
+
+Read [the start guide](template/ares/START.md), fill in [the project profile](template/ares/PROJECT.md), and replace the smoke test in `backend/crates/app/src/lib.rs` with the first accepted domain example. The current policy templates are in Japanese.
+
+## What the checks establish
+
+| Layer | Evidence in this preview |
+|---|---|
+| Generated project | B01–B04 check selected manifest settings, environment, formatting, local dependency membership, registry origins, source inclusion, member build targets, debug and release Clippy and tests, library doctests and negative fixtures. |
+| Generator | Independent directory comparisons cover project files and executable bits, excluding Git metadata and build outputs. |
+| Research fixture | A six-cell transition table produces Rust. A separate test detects changes in both directions of permission. |
+| Product policy | Architecture, authorization, recovery, coverage, dependency review and independent merge approval still require project-specific evidence. |
+
+The baseline runs project code. Use an isolated, unprivileged environment for untrusted changes. An all-green baseline does not certify a release. See [security boundaries](SECURITY.md) and [the rule register](template/ares/RULES.md).
+
+## Work on ARES
+
+From this repository's root, run `python3 -m unittest discover -s tests -v`. The tests create short-lived repositories outside the checkout. Run `python3 tools/package.py` to build a source archive and checksum from an explicit file list.
+
+- [Design principles](PHILOSOPHY.md) and [decision record](docs/adr/0001-generation-boundary.md)
+- [Optional Tokio runtime pattern](docs/adr/0003-explicit-tokio-runtime.md)
+- [Research, limitations and reproduction](docs/research/README.md)
+- [Discussion agenda](docs/discussion/README.md) and [contribution guide](CONTRIBUTING.md)
+- [Release checklist](docs/release.md) and [changes](CHANGELOG.md)
+
+The [MIT notice](LICENSE) is also copied to `ares/LICENSE` in generated projects. Choose the project's own license separately.

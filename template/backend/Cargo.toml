@@ -1,0 +1,17 @@
+[workspace]
+members = ["crates/app"]
+resolver = "3"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "forbid"
+expect_used = "forbid"
+panic = "forbid"
+todo = "forbid"
+unimplemented = "forbid"
+
+[profile.release]
+overflow-checks = true
