@@ -1,6 +1,6 @@
 # 0008 · Define what line coverage counts
 
-Proposed on 2026-12-27 for 0.1.4 preview, documentation revision 6. Issue #14. Affects Q01. Awaiting the maintainer's confirmation.
+Accepted on 2026-12-27 for 0.1.4 preview, documentation revision 6. Issue #14. Affects Q01.
 
 ## Evidence
 

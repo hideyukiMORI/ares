@@ -57,6 +57,7 @@ From this repository's root, run `python3 -m unittest discover -s tests -v`. The
 - [Optional Tokio runtime pattern](docs/adr/0003-explicit-tokio-runtime.md)
 - [Operation IDs before HTTP](docs/adr/0005-operation-id-before-http.md)
 - [Where a native call lives](docs/adr/0006-native-calls.md)
+- [Deferred input limits](docs/adr/0007-deferred-input-limits.md)
 - [What line coverage counts](docs/adr/0008-coverage-denominator.md)
 - [Research, limitations and reproduction](docs/research/README.md)
 - [Discussion agenda](docs/discussion/README.md) and [contribution guide](CONTRIBUTING.md)
