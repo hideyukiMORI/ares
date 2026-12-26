@@ -4,7 +4,7 @@
 
 ARES turns repeatable engineering decisions into explicit rules, a small Cargo workspace and executable checks. Its first question is whether the same approved input yields the same files. Its second is whether those files satisfy an independently written contract.
 
-**0.1.4 preview · documentation revision 1 · [MIT](LICENSE) · [日本語の引き継ぎと議論](docs/discussion/README.md)**
+**0.1.4 preview · documentation revision 2 · [MIT](LICENSE) · [日本語の引き継ぎと議論](docs/discussion/README.md)**
 
 ## Start a project
 
