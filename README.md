@@ -1,44 +1,22 @@
 # ARES · AYANE Rust Engineering Standards
 
-**An experimental Rust project generator and engineering standard for LLM-assisted development.**
+**Rules, a project template and a checker for Rust code written with an LLM.**
 
-ARES turns repeatable engineering decisions into explicit rules, a small Cargo workspace and executable checks. Its first question is whether the same approved input yields the same files. Its second is whether those files satisfy an independently written contract.
+**0.1.4 preview · documentation revision 6 · [MIT](LICENSE) · Linux x86_64 · policy templates in Japanese**
 
-**0.1.4 preview · documentation revision 6 · [MIT](LICENSE) · [日本語の引き継ぎと議論](docs/discussion/README.md)**
+## What it is
 
-## Start a project
+An LLM asked for the same thing twice tends to write two different programs, and it will weaken a check to make a build pass. ARES narrows both.
 
-Run outside the checkout on Linux x86_64 (including WSL). Install Git, Python 3.10+ and stable Rust 1.98+ with Cargo, rustfmt and Clippy. Python 3.11+ needs no extra packages. For Python 3.10 only, prepare an environment first:
+- **Rules.** [One page](template/ares/RULES.md) that names a single admissible form for recurring decisions: boundary contracts, state transitions, error types, limits, dependency review.
+- **A template.** `new.py` writes a small Cargo workspace with those rules, agent instructions and a pinned toolchain. The same input gives the same files.
+- **A checker.** `tools/ares.py` in the generated project runs the baseline B01–B04. It fails the build when code uses `unsafe`, `unwrap`, `expect`, `panic!`, `todo!` or `unimplemented!`, when a lint is switched off in source, or when code is moved where the lints do not reach.
 
-```sh
-python3 -m venv .ares-venv
-. .ares-venv/bin/activate
-python3 -m pip install tomli==2.2.1
-```
+It is for a team that lets a model write Rust and wants the shortcuts closed before review, not found during it.
 
-From the directory containing the `ares` checkout:
+## What the checks establish, and what they do not
 
-```sh
-python3 ares/new.py demo --profile library
-cd demo
-python3 tools/ares.py
-```
-
-Choose `library` (default), `cli` or `service` for the review scope. All three start with the same minimal library crate. The profile changes the acceptance criteria, not the application implementation.
-
-The active stable compiler version is an input. Each project records it once in `backend/rust-toolchain.toml`. Use the same compiler to reproduce a project. In backend/, rustup can install this exact toolchain when connected. The checker can reuse a matching local stable installation offline. Explicit toolchain overrides must match. Initial support targets Linux x86_64 only.
-
-The generator refuses existing paths, prepares a temporary sibling directory and moves it into place after the baseline passes and Git initialization succeeds. Normal failures remove staging files. Git starts on main with no commits or remote. Cargo generates the initial lockfile offline.
-
-Read [the start guide](template/ares/START.md), fill in [the project profile](template/ares/PROJECT.md), and replace the smoke test in `backend/crates/app/src/lib.rs` with the first accepted domain example. Write each decision record to `docs/adr/<four-digit number>/DECISION.md` in the project, copying the form `ares/DECISION.md`. Leave the forms under `ares/` unchanged. The current policy templates are in Japanese.
-
-## Update an existing project
-
-Do not run new.py over an existing tree. Compare the template of the revision the project uses with the new one. Replace a project file only when it is byte-identical to the old template file. Merge every other changed file by hand and keep the project's own values. [The migration page](docs/migration.md) lists the files, the procedure, the verification and the changes in each revision.
-
-## What the checks establish
-
-[ADR 0004](docs/adr/0004-baseline-scope.md) explains which shortcuts the baseline prioritizes and when dependency review and independent review are needed. The checker still reports baseline 0.1.4.
+The checker stops shortcuts that a person or a model can reproduce in a few lines using only the project's own files. [ADR 0004](docs/adr/0004-baseline-scope.md) draws that line.
 
 | Layer | Evidence in this preview |
 |---|---|
@@ -47,7 +25,71 @@ Do not run new.py over an existing tree. Compare the template of the revision th
 | Research fixture | A six-cell transition table produces Rust. A separate test detects changes in both directions of permission. |
 | Product policy | Architecture, authorization, recovery, coverage, dependency review and independent merge approval still require project-specific evidence. |
 
-The baseline runs project code. Use an isolated, unprivileged environment for untrusted changes. An all-green baseline does not certify a release. See [security boundaries](SECURITY.md) and [the rule register](template/ares/RULES.md).
+
+A passing baseline does not show that the code is correct, safe or ready to ship. The rule groups D, T, S, Q and G are not enforced automatically. They are checked in review, with examples the project writes. Deliberate evasion through external dependencies or procedural macros is a matter for dependency review (S03).
+
+The baseline runs project code. Use an isolated, unprivileged environment for untrusted changes. See [security boundaries](SECURITY.md).
+
+## Try it in five minutes
+
+You need Linux x86_64 (WSL works), Git, Python 3.10 or newer, and stable Rust 1.98 or newer with Cargo, rustfmt and Clippy. Python 3.11 and newer need no extra packages. For Python 3.10 only, prepare an environment first:
+
+```sh
+python3 -m venv .ares-venv
+. .ares-venv/bin/activate
+python3 -m pip install tomli==2.2.1
+```
+
+Generate a project next to the checkout. The generator refuses to write inside it.
+
+```sh
+git clone https://github.com/hideyukiMORI/ares.git
+python3 ares/new.py demo --profile library
+cd demo
+python3 tools/ares.py
+```
+
+The last line reads `PASS ARES baseline 0.1.4 | B01-B04 only`.
+
+Now take a shortcut. Append this function to `backend/crates/app/src/lib.rs` and run the checker again.
+
+```rust
+pub fn first(values: &[u8]) -> u8 {
+    values.first().copied().unwrap()
+}
+```
+
+```text
+error: used `unwrap()` on an `Option` value
+  = note: requested on the command line with `-F clippy::unwrap-used`
+STOP Command '('cargo', 'clippy', '--workspace', '--all-targets', '--frozen', '--', '-Dwarnings')' returned non-zero exit status 101.
+```
+
+Adding `#[allow(clippy::unwrap_used)]` above the function does not help. The lint is set to forbid. Return a `Result` instead, and the baseline passes again.
+
+## Start a real project
+
+Choose `library` (default), `cli` or `service` with `--profile`. All three start with the same minimal library crate. The profile changes the acceptance criteria, not the application code.
+
+The generator refuses existing paths, prepares a temporary sibling directory and moves it into place after the baseline passes and Git initialization succeeds. Normal failures remove staging files. Git starts on main with no commits or remote. Cargo generates the initial lockfile offline.
+
+The active stable compiler version is an input. Each project records it once in `backend/rust-toolchain.toml`. Use the same compiler to reproduce a project. In backend/, rustup can install this exact toolchain when connected. The checker can reuse a matching local stable installation offline. Explicit toolchain overrides must match.
+
+Then read [the start guide](template/ares/START.md), fill in [the project profile](template/ares/PROJECT.md), and replace the smoke test in `backend/crates/app/src/lib.rs` with the first accepted domain example. Write each decision record to `docs/adr/<four-digit number>/DECISION.md` in the project, copying the form `ares/DECISION.md`. Leave the forms under `ares/` unchanged.
+
+## Status
+
+This is a preview. Expect the rules to change.
+
+- **Version.** The checker reports baseline 0.1.4. The documentation revisions since then added rules and guides and left the checker as it was. [CHANGELOG.md](CHANGELOG.md) lists each one.
+- **Platform.** Linux x86_64 only.
+- **Language.** The rules and agent instructions in the template are written in Japanese. This page, the decision records and the migration page are in English.
+- **Use so far.** One private project has adopted ARES. It moved from documentation revision 1 to 4 with [the migration page](docs/migration.md) alone and merged its first three pure-decision changes with the baseline passing. That is one project and a small amount of code. The rule groups beyond the baseline have little field evidence yet.
+- **Review.** Five AI roles examined the design, as summarized in [the research notes](docs/research/README.md). No external expert has audited it.
+
+## Update an existing project
+
+Do not run new.py over an existing tree. Compare the template of the revision the project uses with the new one. Replace a project file only when it is byte-identical to the old template file. Merge every other changed file by hand and keep the project's own values. [The migration page](docs/migration.md) lists the files, the procedure, the verification and the changes in each revision.
 
 ## Work on ARES
 
